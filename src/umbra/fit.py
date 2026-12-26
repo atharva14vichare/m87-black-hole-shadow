@@ -16,7 +16,7 @@ class Search:
     complementary strategies are combined:
 
     * restarts from random points, annealed: the noise level f starts high, which
-      smooths the landscape, and is then lowered;
+      smooths the likelihood, and is then lowered;
     * hops, which re-draw one component of a good solution and re-optimise.
 
     Each local optimisation is Levenberg-Marquardt with analytic derivatives.

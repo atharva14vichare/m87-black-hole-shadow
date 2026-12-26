@@ -10,7 +10,7 @@
     umbra fit          Bayesian evidences and posteriors
     umbra robust       drop telescopes, bands, phases or amplitudes and refit
     umbra power        what would this analysis say if the source had no ring?
-    umbra coverage     are the quoted diameter errors honest?
+    umbra coverage     are the quoted diameter errors large enough?
     umbra reliability  how often does the global search miss the true solution?
     umbra calibrate    Kerr ray tracing -> ratio of ring diameter to GM/Dc^2
     umbra image        non-parametric posterior images, real and synthetic
@@ -218,7 +218,7 @@ def _gainprior_jobs(width=30):
 
 
 def job_fit(a):
-    """Two independent evidence runs: their difference is the honest error on ln Z."""
+    """Two independent evidence runs: their difference shows the real error on ln Z."""
     ep, tag = a
     L, M = ClosureLikelihood(load_epoch(ep)), mk(tag)
     init = [_vec(tag, deep_best(ep, tag))]
